@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using System.IO;
 
 namespace Reclaimer.Controls.Editors
 {
@@ -12,7 +13,7 @@ namespace Reclaimer.Controls.Editors
             };
 
             if (fsd.ShowDialog() == true)
-                PropertyItem.Value = fsd.FolderName.Replace(Settings.AppBaseDirectory, ".\\");
+                PropertyItem.Value = fsd.FolderName.Replace(Settings.AppBaseDirectory, "." + Path.DirectorySeparatorChar);
         }
     }
 }
