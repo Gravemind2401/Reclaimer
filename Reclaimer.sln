@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.32126.317
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Reclaimer", "Reclaimer\Reclaimer.csproj", "{F05A3EB2-3336-47BC-8F5A-0DBB4E2EDABB}"
 EndProject
@@ -24,6 +24,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{80A46DE3-ECFF-4B97-8C23-16C725A397CE}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		Scripts\Build-Reclaimer.ps1 = Scripts\Build-Reclaimer.ps1
 		README.md = README.md
 	EndProjectSection
 EndProject

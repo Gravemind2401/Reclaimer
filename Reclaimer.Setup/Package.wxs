@@ -3,8 +3,8 @@
      xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
 
-    <?define Reclaimer.OutputDir = "..\Reclaimer\bin\$(Configuration)"?>
-    <?define MinimumNetVersion = "9.0.17"?>
+    <?define Reclaimer.OutputDir = "..\Reclaimer\bin\$(Platform)\$(Configuration)"?>
+    <?define MinimumNetVersion = "10.0.15"?>
 
     <Package Name="Reclaimer" Scope="perUser"
              Manufacturer="Gravemind2401"
@@ -32,6 +32,12 @@
 
         <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)" />
 
+        <!--
+            TODO: either a separate installer for 32bit, or just drop it.
+            Now that SelfContained is enabled, the app is effectively no longer
+            AnyCPU because the bundled runtime is either x86 or x64, not both
+        -->
+        <!--
         <netfx:DotNetCompatibilityCheck
             Property="NETCORESTATUS32" RollForward="latestMajor"
             RuntimeType="desktop" Version="$(MinimumNetVersion)" Platform="x86" />
@@ -42,6 +48,7 @@
 
         <Launch Condition="Installed OR (NETCORESTATUS32=0 AND NOT VersionNT64) OR (NETCORESTATUS64=0 AND VersionNT64)"
                 Message="!(loc.NetVersionError)" />
+        -->
 
         <util:CloseApplication Target="Reclaimer.exe" PromptToContinue="yes"
                                CloseMessage="yes" RebootPrompt="no"

@@ -52,10 +52,10 @@ function Build-Installer {
 
     # build Reclaimer on its own first, otherwise the DefineConstants override for the installer would also apply to all dependencies
     Write-Host 'Building Reclaimer...' -ForegroundColor Yellow
-    dotnet build "$buildRoot\Reclaimer\Reclaimer\Reclaimer.csproj" -c Release --property:AssemblyVersion=$assemblyVersion --no-logo
+    dotnet build "$buildRoot\Reclaimer\Reclaimer\Reclaimer.csproj" -c Release -r win-x64 --property:Platform=x64 --property:AssemblyVersion=$assemblyVersion --no-logo
 
     Write-Host 'Building Installer...' -ForegroundColor Yellow
-    dotnet build "$buildRoot\Reclaimer\Reclaimer.Setup\Reclaimer.Setup.wixproj" -c Release --property:AssemblyVersion=$assemblyVersion --property:DefineConstants="UseCustomImages" --no-dependencies
+    dotnet build "$buildRoot\Reclaimer\Reclaimer.Setup\Reclaimer.Setup.wixproj" -c Release --property:Platform=x64 --property:AssemblyVersion=$assemblyVersion --property:DefineConstants="UseCustomImages" --no-dependencies
 
 }
 
@@ -123,8 +123,12 @@ function Copy-Artifacts {
     Write-Host 'Collecting Artifacts...' -ForegroundColor Yellow
 
     # copy installer MSI
-    Get-ChildItem "$buildRoot\Reclaimer\Reclaimer.Setup\bin\Release" -Filter 'Reclaimer.Setup.msi' -Recurse `
-        | Copy-Item -Destination ".\bin\Reclaimer.Setup-v$assemblyVersion.msi"
+    Get-ChildItem "$buildRoot\Reclaimer\Reclaimer.Setup\bin\*\Release" -Filter 'Reclaimer.Setup.msi' -Recurse `
+        | ForEach-Object {
+            $lang = [IO.Directory]::GetParent($_).Name
+            $platform = [IO.Directory]::GetParent($_).Parent.Parent.Name
+            Copy-Item -Path $_ -Destination ".\bin\Reclaimer.Setup-v$assemblyVersion_$platform.msi"
+        }
 }
 
 
