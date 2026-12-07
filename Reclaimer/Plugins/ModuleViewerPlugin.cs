@@ -70,15 +70,15 @@ namespace Reclaimer.Plugins
             if (key != OpenFolderKey)
                 return;
 
-            var ofd = new System.Windows.Forms.FolderBrowserDialog();
+            var ofd = new OpenFolderDialog();
 
             if (!string.IsNullOrEmpty(Settings.ModuleFolder))
                 ofd.InitialDirectory = Settings.ModuleFolder;
 
-            if (ofd.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+            if (ofd.ShowDialog() != true)
                 return;
 
-            var moduleFiles = FindModuleFiles(ofd.SelectedPath);
+            var moduleFiles = FindModuleFiles(ofd.FolderName);
             if (moduleFiles.Count == 0)
             {
                 Substrate.ShowErrorMessage("No module files were found in the selected directory or its subdirectories.");

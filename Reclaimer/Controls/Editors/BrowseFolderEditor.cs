@@ -1,4 +1,4 @@
-﻿using System.Windows.Forms;
+﻿using Microsoft.Win32;
 
 namespace Reclaimer.Controls.Editors
 {
@@ -6,13 +6,13 @@ namespace Reclaimer.Controls.Editors
     {
         protected override void ShowDialog()
         {
-            var fsd = new FolderBrowserDialog
+            var fsd = new OpenFolderDialog
             {
                 InitialDirectory = PropertyItem.Value?.ToString()
             };
 
-            if (fsd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                PropertyItem.Value = fsd.SelectedPath.Replace(Settings.AppBaseDirectory, ".\\");
+            if (fsd.ShowDialog() == true)
+                PropertyItem.Value = fsd.FolderName.Replace(Settings.AppBaseDirectory, ".\\");
         }
     }
 }

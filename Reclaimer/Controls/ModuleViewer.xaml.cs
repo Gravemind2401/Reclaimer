@@ -313,15 +313,15 @@ namespace Reclaimer.Controls
 
         private void btnAddLinkFolder_Click(object sender, RoutedEventArgs e)
         {
-            var ofd = new System.Windows.Forms.FolderBrowserDialog();
+            var ofd = new Microsoft.Win32.OpenFolderDialog();
 
             if (!string.IsNullOrEmpty(ModuleViewerPlugin.Settings.ModuleFolder))
                 ofd.InitialDirectory = ModuleViewerPlugin.Settings.ModuleFolder;
 
-            if (ofd.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+            if (ofd.ShowDialog() != true)
                 return;
 
-            var moduleFiles = ModuleViewerPlugin.FindModuleFiles(ofd.SelectedPath);
+            var moduleFiles = ModuleViewerPlugin.FindModuleFiles(ofd.FolderName);
             if (moduleFiles.Count == 0)
             {
                 Substrate.ShowErrorMessage("No module files were found in the selected directory or its subdirectories.");

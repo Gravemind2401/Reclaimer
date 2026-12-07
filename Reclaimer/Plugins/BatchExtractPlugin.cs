@@ -15,7 +15,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
+using System.Windows;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 
 using BlamContentFactory = Reclaimer.Blam.Common.ContentFactory;
@@ -141,14 +141,14 @@ namespace Reclaimer.Plugins
             dataFolder = Settings.DataFolder;
             if (Settings.PromptForFolder)
             {
-                var fsd = new FolderBrowserDialog();
+                var fsd = new Microsoft.Win32.OpenFolderDialog();
                 if (!string.IsNullOrEmpty(dataFolder))
                     fsd.InitialDirectory = dataFolder;
 
-                if (fsd.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+                if (fsd.ShowDialog() != true)
                     return false;
 
-                dataFolder = fsd.SelectedPath;
+                dataFolder = fsd.FolderName;
 
                 if (Settings.AutoDataFolder)
                     Settings.DataFolder = dataFolder;

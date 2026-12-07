@@ -7,7 +7,6 @@ using static HelixToolkit.Wpf.SharpDX.CameraExtensions;
 using static HelixToolkit.Wpf.SharpDX.Media3DExtension;
 using Helix = HelixToolkit.Wpf.SharpDX;
 using HelixCore = HelixToolkit.SharpDX.Core;
-using Keys = System.Windows.Forms.Keys;
 using Media3D = System.Windows.Media.Media3D;
 using NativeMethods = Reclaimer.Utilities.NativeMethods;
 using Numerics = System.Numerics;
@@ -318,7 +317,7 @@ namespace Reclaimer.Controls.DirectX
             if (!IsMouseCaptured)
                 return;
 
-            if (CheckKeyState(Keys.W) || CheckKeyState(Keys.A) || CheckKeyState(Keys.S) || CheckKeyState(Keys.D) || CheckKeyState(Keys.R) || CheckKeyState(Keys.F))
+            if (CheckKeyState(ConsoleKey.W) || CheckKeyState(ConsoleKey.A) || CheckKeyState(ConsoleKey.S) || CheckKeyState(ConsoleKey.D) || CheckKeyState(ConsoleKey.R) || CheckKeyState(ConsoleKey.F))
             {
                 var moveVector = new Media3D.Vector3D();
                 var upVector = Camera.UpDirection;
@@ -330,29 +329,29 @@ namespace Reclaimer.Controls.DirectX
                 rightVector.Normalize();
 
                 var dist = CameraSpeed * SpeedMultipler;
-                if (CheckKeyState(Keys.ShiftKey))
+                if (CheckKeyState((ConsoleKey)16)) //Shift key
                     dist *= 3;
-                if (CheckKeyState(Keys.Space))
+                if (CheckKeyState(ConsoleKey.Spacebar))
                     dist /= 3;
 
                 #region Check WASD/RF
 
-                if (CheckKeyState(Keys.W))
+                if (CheckKeyState(ConsoleKey.W))
                     moveVector += forwardVector * dist;
 
-                if (CheckKeyState(Keys.A))
+                if (CheckKeyState(ConsoleKey.A))
                     moveVector -= rightVector * dist;
 
-                if (CheckKeyState(Keys.S))
+                if (CheckKeyState(ConsoleKey.S))
                     moveVector -= forwardVector * dist;
 
-                if (CheckKeyState(Keys.D))
+                if (CheckKeyState(ConsoleKey.D))
                     moveVector += rightVector * dist;
 
-                if (CheckKeyState(Keys.R))
+                if (CheckKeyState(ConsoleKey.R))
                     moveVector += upVector * dist;
 
-                if (CheckKeyState(Keys.F))
+                if (CheckKeyState(ConsoleKey.F))
                     moveVector -= upVector * dist;
 
                 #endregion
@@ -381,7 +380,7 @@ namespace Reclaimer.Controls.DirectX
             Yaw = Math.Atan2(forwardVector.X, forwardVector.Y);
             Pitch = Math.Asin(-forwardVector.Z);
 
-            NativeMethods.SetCursorPos((int)lastMousePoint.X, (int)lastMousePoint.Y);
+            _ = NativeMethods.SetCursorPos((int)lastMousePoint.X, (int)lastMousePoint.Y);
         }
 
         private static void MoveLookDirection(in Numerics.Vector3 worldUp, ref Numerics.Vector3 cameraUp, ref Numerics.Vector3 cameraForward, in float deltaX, in float deltaY)
@@ -402,6 +401,6 @@ namespace Reclaimer.Controls.DirectX
         }
 
         private static double ClipValue(double val, double min, double max) => Math.Min(Math.Max(min, val), max);
-        private static bool CheckKeyState(Keys keys) => (NativeMethods.GetAsyncKeyState((int)keys) & 32768) != 0;
+        private static bool CheckKeyState(ConsoleKey key) => (NativeMethods.GetAsyncKeyState((int)key) & 32768) != 0;
     }
 }
