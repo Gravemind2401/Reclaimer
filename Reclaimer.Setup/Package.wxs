@@ -61,11 +61,11 @@
 
         <Feature Id="Main">
             <!-- put this in its own element so it can be referenced by ID in bind variables -->
-            <File Id="MainExecutable" Source="$(Reclaimer.OutputDir)\Reclaimer.exe" />
+            <File Id="MainExecutable" Source="!(bindpath.Reclaimer)\Reclaimer.exe" />
 
-            <Files Include="$(Reclaimer.OutputDir)\**">
-                <Exclude Files="$(Reclaimer.OutputDir)\Reclaimer.exe" />
-                <Exclude Files="$(Reclaimer.OutputDir)\**\*.pdb" />
+            <Files Include="!(bindpath.Reclaimer)\**">
+                <Exclude Files="!(bindpath.Reclaimer)\Reclaimer.exe" />
+                <Exclude Files="!(bindpath.Reclaimer)\**\*.pdb" />
             </Files>
 
             <ComponentRef Id="AppDataFoldersComponent" />

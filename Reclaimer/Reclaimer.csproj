@@ -17,10 +17,12 @@
         <ApplicationIcon>Resources\Reclaimer.ico</ApplicationIcon>
         <PlatformTarget>AnyCPU</PlatformTarget>
         <ImplicitUsings>enable</ImplicitUsings>
-        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-        <SelfContained>true</SelfContained>
         <NoWarn>$(NoWarn);SYSLIB1054</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <SelfContained>true</SelfContained>
     </PropertyGroup>
 
     <ItemGroup>

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="WixToolset.Sdk/5.0.1">
+  <PropertyGroup>
+    <DefineConstants Condition="'$(WixExtraConstants)' != ''">$(DefineConstants);$(WixExtraConstants)</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Reclaimer\Reclaimer.csproj" />
+    <ProjectReference Include="..\Reclaimer\Reclaimer.csproj" Publish="true" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="WixToolset.NetFx.wixext" Version="5.0.1" />
